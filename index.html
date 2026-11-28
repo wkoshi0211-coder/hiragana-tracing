@@ -6,11 +6,11 @@
 <meta name="theme-color" content="#edf3f5">
 <meta name="description" content="絵を見て、名前をなぞり、カードを棚に集めるひらがなの学習課題。">
 <title>ひらがな なぞり</title>
-<link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="app.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script type="module" src="app.js?v=4"></script>
 </head>
 <body>
-<header><h1>ひらがな なぞり</h1><div class="controls"><select id="theme" aria-label="棚のテーマ"></select><button id="pause" type="button">Ⅱ <span>おわる</span></button></div></header>
+<header><h1 id="teacher-entry">ひらがな なぞり</h1></header>
 <main id="lesson" aria-label="国語の課題">
   <section class="practice" aria-label="なぞる">
     <img id="picture" alt="" draggable="false">
@@ -23,6 +23,17 @@
   </section>
 </main>
 <div id="portrait">iPadを横向きにしてください</div>
+<dialog id="teacher">
+  <h2>先生のメニュー</h2>
+  <div class="controls">
+    <select id="theme" aria-label="棚のテーマ"></select>
+    <button id="apply-theme" type="button">テーマを変更</button>
+  </div>
+  <div class="controls">
+    <button id="teacher-back" type="button" autofocus>課題にもどる</button>
+    <button id="pause" type="button">おわる</button>
+  </div>
+</dialog>
 <dialog id="paused">
   <h2>おしまい</h2>
   <button id="resume" type="button">つづける</button>

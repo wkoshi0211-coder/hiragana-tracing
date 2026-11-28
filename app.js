@@ -2,6 +2,8 @@ const $ = (id) => document.getElementById(id);
 const svgNS = "http://www.w3.org/2000/svg";
 const theme = $("theme");
 const paused = $("paused");
+const teacher = $("teacher");
+const teacherEntry = $("teacher-entry");
 const writing = $("writing");
 
 async function loadData(file) {
@@ -59,7 +61,7 @@ function schedule(delay, action) {
 }
 
 function arm() {
-  if (!pending || paused.open) return;
+  if (!pending || paused.open || teacher.open) return;
   timer = setTimeout(() => {
     const { action } = pending;
     pending = null;
@@ -176,7 +178,7 @@ function distance(a, b) {
 
 function begin(event) {
   if ((event.pointerType !== "pen" && event.pointerType !== "mouse") ||
-      event.button !== 0 || pending || paused.open || drawing ||
+      event.button !== 0 || pending || paused.open || teacher.open || drawing ||
       event.currentTarget !== current?.pad) return;
   const pad = current.pad;
   const point = coordinate(pad, event);
@@ -274,11 +276,42 @@ function finishCard() {
   }
 }
 
-theme.addEventListener("change", () => loadShelf(Number(theme.value)));
+let holdTimer;
+let holdPointer;
+function clearHold() {
+  clearTimeout(holdTimer);
+  holdPointer = null;
+}
+teacherEntry.addEventListener("pointerdown", (event) => {
+  if (event.button !== 0 || holdPointer != null) return;
+  holdPointer = event.pointerId;
+  teacherEntry.setPointerCapture(holdPointer);
+  holdTimer = setTimeout(() => {
+    clearHold();
+    cancelDrawing();
+    clearTimeout(timer);
+    theme.value = groupIndex;
+    teacher.showModal();
+  }, 2000);
+});
+for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+  teacherEntry.addEventListener(type, (event) => {
+    if (event.pointerId === holdPointer) clearHold();
+  });
+}
+teacherEntry.addEventListener("contextmenu", (event) => event.preventDefault());
+$("teacher-back").addEventListener("click", () => teacher.close());
+$("apply-theme").addEventListener("click", () => {
+  const next = Number(theme.value);
+  if (next !== groupIndex) loadShelf(next);
+  teacher.close();
+});
+teacher.addEventListener("close", arm);
 $("pause").addEventListener("click", () => {
   cancelDrawing();
   clearTimeout(timer);
   paused.showModal();
+  teacher.close();
 });
 $("resume").addEventListener("click", () => paused.close());
 $("restart").addEventListener("click", () => {

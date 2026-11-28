@@ -59,3 +59,7 @@ dialog::backdrop { background: #193b4a65; }
   header, main { display: none; }
   #portrait { display: block; text-align: center; }
 }
+
+#teacher-entry { touch-action: none; -webkit-touch-callout: none; }
+#teacher .controls + .controls { margin-top: 16px; }
+#teacher .controls { flex-wrap: wrap; }
