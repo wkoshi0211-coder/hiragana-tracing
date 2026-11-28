@@ -105,7 +105,10 @@ function makePad(char) {
   const ink = svg("g", {});
   const start = svg("circle", { r: 3.7, class: "start", visibility: "hidden" });
   const small = "ゃゅょっぁぃぅぇぉ".includes(char);
-  const scale = small ? svg("g", { transform: "translate(6 11) scale(.84)" }) : null;
+  const verticalMark = char === "ー";
+  const transform = small ? "translate(6 11) scale(.84)" :
+    verticalMark ? "rotate(90 54.5 54.5)" : "";
+  const scale = transform ? svg("g", { transform }) : null;
   if (scale) {
     scale.append(...paths);
     pad.append(scale);
@@ -118,7 +121,7 @@ function makePad(char) {
   pad.addEventListener("pointerup", end);
   pad.addEventListener("pointercancel", cancelPointer);
   pad.addEventListener("lostpointercapture", cancelPointer);
-  return { pad, paths, ink, start, small };
+  return { pad, paths, ink, start, small, verticalMark };
 }
 
 function showCard() {
@@ -147,7 +150,9 @@ function cue() {
   const length = path.getTotalLength();
   current.points = Array.from({ length: steps }, (_, i) => {
     const point = path.getPointAtLength(length * i / (steps - 1));
-    return current.small ? { x: 6 + .84 * point.x, y: 11 + .84 * point.y } : point;
+    if (current.small) return { x: 6 + .84 * point.x, y: 11 + .84 * point.y };
+    if (current.verticalMark) return { x: 109 - point.y, y: point.x };
+    return point;
   });
   resetCue(false);
 }
@@ -283,3 +288,4 @@ $("restart").addEventListener("click", () => {
 paused.addEventListener("close", arm);
 
 loadShelf(groupIndex);
+
