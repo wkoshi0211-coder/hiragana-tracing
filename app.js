@@ -118,7 +118,7 @@ function makePad(char) {
   pad.addEventListener("pointerup", end);
   pad.addEventListener("pointercancel", cancelPointer);
   pad.addEventListener("lostpointercapture", cancelPointer);
-  return { pad, paths, ink, start };
+  return { pad, paths, ink, start, small };
 }
 
 function showCard() {
@@ -128,38 +128,37 @@ function showCard() {
   strokeIndex = 0;
   $("picture").src = card.image;
   $("picture").alt = card.word;
-  $("word").hidden = letters.length <= 2;
-  writing.classList.toggle("single", letters.length > 2);
-  pads = letters.length > 2 ? [makePad(letters[0])] : letters.map(makePad);
+  const longWord = letters.length > 2;
+  writing.parentElement.classList.toggle("long-word", longWord);
+  writing.style.setProperty("--other-letters", letters.length - 1);
+  pads = letters.map(makePad);
   writing.replaceChildren(...pads.map(({ pad }) => pad));
   cue();
 }
 
 function cue() {
-  if (letters.length > 2) {
-    $("word").replaceChildren(...letters.map((letter, index) => {
-      const span = document.createElement(index === characterIndex ? "mark" : "span");
-      span.textContent = letter;
-      return span;
-    }));
-  }
-  current = pads[letters.length > 2 ? 0 : characterIndex];
+  current = pads[characterIndex];
   for (const pad of pads) {
     pad.pad.classList.toggle("active", pad === current);
     pad.start.setAttribute("visibility", pad === current ? "visible" : "hidden");
   }
   const path = current.paths[strokeIndex];
   const steps = Math.max(4, Math.min(24, Math.ceil(path.getTotalLength() / 4)));
-  const transform = current.pad.getScreenCTM().inverse().multiply(path.getScreenCTM());
-  current.points = Array.from({ length: steps }, (_, i) =>
-    path.getPointAtLength(path.getTotalLength() * i / (steps - 1)).matrixTransform(transform));
-  cuePoint(current.points[0]);
-  current.checkpoint = 0;
+  const length = path.getTotalLength();
+  current.points = Array.from({ length: steps }, (_, i) => {
+    const point = path.getPointAtLength(length * i / (steps - 1));
+    return current.small ? { x: 6 + .84 * point.x, y: 11 + .84 * point.y } : point;
+  });
+  resetCue(false);
 }
 
-function cuePoint(point) {
+function resetCue(retry) {
+  const point = current.points[0];
   current.start.setAttribute("cx", point.x);
   current.start.setAttribute("cy", point.y);
+  for (const [index, path] of current.paths.entries()) {
+    path.classList.toggle("retry", retry && index === strokeIndex);
+  }
 }
 
 function coordinate(pad, event) {
@@ -176,11 +175,11 @@ function begin(event) {
       event.currentTarget !== current?.pad) return;
   const pad = current.pad;
   const point = coordinate(pad, event);
-  if (distance(point, current.points[current.checkpoint]) > 16) return;
+  if (distance(point, current.points[0]) > 16) return;
   event.preventDefault();
   const ink = svg("path", { class: "ink", d: "M " + point.x + " " + point.y });
   current.ink.append(ink);
-  drawing = { pointer: event.pointerId, pad, ink, last: point, index: current.checkpoint };
+  drawing = { pointer: event.pointerId, pad, ink, last: point, index: 0 };
   pad.setPointerCapture(event.pointerId);
 }
 
@@ -202,7 +201,8 @@ function record(point) {
 
 function move(event) {
   if (drawing?.pointer !== event.pointerId) return;
-  for (const sample of event.getCoalescedEvents?.().length ? event.getCoalescedEvents() : [event]) {
+  const samples = event.getCoalescedEvents?.();
+  for (const sample of samples?.length ? samples : [event]) {
     record(coordinate(drawing.pad, sample));
   }
 }
@@ -216,21 +216,19 @@ function end(event) {
   const moved = distance(attempt.last, points[0]);
   const shortStroke = points.length <= 5;
   if (attempt.index >= points.length - 2 &&
-      distance(attempt.last, points.at(-1)) <= 13 &&
+      distance(attempt.last, points.at(-1)) <= 19 &&
       (shortStroke ? moved > 2 : true)) {
     advanceStroke();
     return;
   }
-  if (attempt.index > current.checkpoint + 1) {
-    current.checkpoint = attempt.index;
-    cuePoint(points[attempt.index]);
-  } else {
-    attempt.ink.remove();
-  }
+  attempt.ink.remove();
+  resetCue(true);
 }
 
 function cancelPointer(event) {
-  if (drawing?.pointer === event.pointerId) cancelDrawing();
+  if (drawing?.pointer !== event.pointerId) return;
+  cancelDrawing();
+  resetCue(true);
 }
 
 function advanceStroke() {
@@ -240,6 +238,7 @@ function advanceStroke() {
     return;
   }
   current.pad.classList.remove("active");
+  current.pad.classList.add("done");
   current.start.setAttribute("visibility", "hidden");
   characterIndex++;
   strokeIndex = 0;
@@ -247,15 +246,7 @@ function advanceStroke() {
     finishCard();
     return;
   }
-  if (letters.length > 2) {
-    schedule(150, () => {
-      pads = [makePad(letters[characterIndex])];
-      writing.replaceChildren(pads[0].pad);
-      cue();
-    });
-  } else {
-    cue();
-  }
+  cue();
 }
 
 function finishCard() {
@@ -292,5 +283,3 @@ $("restart").addEventListener("click", () => {
 paused.addEventListener("close", arm);
 
 loadShelf(groupIndex);
-
-
