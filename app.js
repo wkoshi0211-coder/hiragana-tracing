@@ -123,7 +123,7 @@ function makePad(char) {
   pad.addEventListener("pointerup", end);
   pad.addEventListener("pointercancel", cancelPointer);
   pad.addEventListener("lostpointercapture", cancelPointer);
-  return { pad, paths, ink, start, small, verticalMark };
+  return { pad, paths, ink, start, small, verticalMark, voiced: char.normalize("NFD").endsWith("\u3099") };
 }
 
 function showCard() {
@@ -188,7 +188,7 @@ function begin(event) {
   event.preventDefault();
   const ink = svg("path", { class: "ink", d: "M " + point.x + " " + point.y + " h .01" });
   current.ink.append(ink);
-  drawing = { pointer: event.pointerId, pad, ink, last: point, touch, index: -1 };
+  drawing = { pointer: event.pointerId, pad, ink, first: point, last: point, touch, index: -1 };
   pad.setPointerCapture(event.pointerId);
 }
 
@@ -224,9 +224,13 @@ function end(event) {
   const points = current.points;
   const moved = distance(attempt.last, points[0]);
   const shortStroke = points.length <= 5;
-  if (attempt.index >= points.length - 2 &&
+  const dakuten = current.voiced && strokeIndex >= current.paths.length - 2;
+  // Voicing marks can be drawn as separate short flicks or taps.
+  const nearDakuten = dakuten && distance(attempt.first, attempt.last) <= 10 && points.some((point) =>
+    distance(attempt.first, point) <= 12 && distance(attempt.last, point) <= 16);
+  if (nearDakuten || (attempt.index >= points.length - 2 &&
       distance(attempt.last, points.at(-1)) <= 22 &&
-      (shortStroke ? moved > 2 : true)) {
+      (!shortStroke || moved > 2))) {
     advanceStroke();
     return;
   }
@@ -323,4 +327,6 @@ $("restart").addEventListener("click", () => {
 paused.addEventListener("close", arm);
 
 loadShelf(groupIndex);
+
+
 
