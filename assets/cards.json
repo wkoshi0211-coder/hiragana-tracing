@@ -1,0 +1,370 @@
+[
+  {
+    "key": "vehicles",
+    "label": "のりもの",
+    "cards": [
+      {
+        "word": "じてんしゃ",
+        "image": "assets/vehicles-01.png"
+      },
+      {
+        "word": "ひこうき",
+        "image": "assets/vehicles-02.png"
+      },
+      {
+        "word": "ふね",
+        "image": "assets/vehicles-03.png"
+      },
+      {
+        "word": "ききゅう",
+        "image": "assets/vehicles-04.png"
+      },
+      {
+        "word": "ろけっと",
+        "image": "assets/vehicles-05.png"
+      },
+      {
+        "word": "へりこぷたー",
+        "image": "assets/vehicles-06.png"
+      },
+      {
+        "word": "ばす",
+        "image": "assets/vehicles-07.png"
+      },
+      {
+        "word": "でんしゃ",
+        "image": "assets/vehicles-08.png"
+      },
+      {
+        "word": "きゅうきゅうしゃ",
+        "image": "assets/vehicles-09.png"
+      },
+      {
+        "word": "しょうぼうしゃ",
+        "image": "assets/vehicles-10.png"
+      }
+    ]
+  },
+  {
+    "key": "fruit",
+    "label": "くだもの",
+    "cards": [
+      {
+        "word": "もも",
+        "image": "assets/fruit-01.png"
+      },
+      {
+        "word": "なし",
+        "image": "assets/fruit-02.png"
+      },
+      {
+        "word": "かき",
+        "image": "assets/fruit-03.png"
+      },
+      {
+        "word": "ぶどう",
+        "image": "assets/fruit-04.png"
+      },
+      {
+        "word": "みかん",
+        "image": "assets/fruit-05.png"
+      },
+      {
+        "word": "りんご",
+        "image": "assets/fruit-06.png"
+      },
+      {
+        "word": "いちご",
+        "image": "assets/fruit-07.png"
+      },
+      {
+        "word": "すいか",
+        "image": "assets/fruit-08.png"
+      },
+      {
+        "word": "ばなな",
+        "image": "assets/fruit-09.png"
+      },
+      {
+        "word": "めろん",
+        "image": "assets/fruit-10.png"
+      }
+    ]
+  },
+  {
+    "key": "animals",
+    "label": "どうぶつ",
+    "cards": [
+      {
+        "word": "いぬ",
+        "image": "assets/animals-01.png"
+      },
+      {
+        "word": "ねこ",
+        "image": "assets/animals-02.png"
+      },
+      {
+        "word": "うま",
+        "image": "assets/animals-03.png"
+      },
+      {
+        "word": "うし",
+        "image": "assets/animals-04.png"
+      },
+      {
+        "word": "さる",
+        "image": "assets/animals-05.png"
+      },
+      {
+        "word": "ぞう",
+        "image": "assets/animals-06.png"
+      },
+      {
+        "word": "くま",
+        "image": "assets/animals-07.png"
+      },
+      {
+        "word": "きりん",
+        "image": "assets/animals-08.png"
+      },
+      {
+        "word": "うさぎ",
+        "image": "assets/animals-09.png"
+      },
+      {
+        "word": "ぱんだ",
+        "image": "assets/animals-10.png"
+      }
+    ]
+  },
+  {
+    "key": "water",
+    "label": "みずのいきもの",
+    "cards": [
+      {
+        "word": "かに",
+        "image": "assets/water-01.png"
+      },
+      {
+        "word": "たこ",
+        "image": "assets/water-02.png"
+      },
+      {
+        "word": "いか",
+        "image": "assets/water-03.png"
+      },
+      {
+        "word": "えび",
+        "image": "assets/water-04.png"
+      },
+      {
+        "word": "かめ",
+        "image": "assets/water-05.png"
+      },
+      {
+        "word": "さめ",
+        "image": "assets/water-06.png"
+      },
+      {
+        "word": "いるか",
+        "image": "assets/water-07.png"
+      },
+      {
+        "word": "くじら",
+        "image": "assets/water-08.png"
+      },
+      {
+        "word": "くらげ",
+        "image": "assets/water-09.png"
+      },
+      {
+        "word": "きんぎょ",
+        "image": "assets/water-10.png"
+      }
+    ]
+  },
+  {
+    "key": "insects",
+    "label": "むし",
+    "cards": [
+      {
+        "word": "あり",
+        "image": "assets/insects-01.png"
+      },
+      {
+        "word": "はち",
+        "image": "assets/insects-02.png"
+      },
+      {
+        "word": "せみ",
+        "image": "assets/insects-03.png"
+      },
+      {
+        "word": "ばった",
+        "image": "assets/insects-04.png"
+      },
+      {
+        "word": "とんぼ",
+        "image": "assets/insects-05.png"
+      },
+      {
+        "word": "ちょう",
+        "image": "assets/insects-06.png"
+      },
+      {
+        "word": "こおろぎ",
+        "image": "assets/insects-07.png"
+      },
+      {
+        "word": "てんとうむし",
+        "image": "assets/insects-08.png"
+      },
+      {
+        "word": "かぶとむし",
+        "image": "assets/insects-09.png"
+      },
+      {
+        "word": "くわがた",
+        "image": "assets/insects-10.png"
+      }
+    ]
+  },
+  {
+    "key": "school",
+    "label": "がっこうのもちもの",
+    "cards": [
+      {
+        "word": "かさ",
+        "image": "assets/school-01.png"
+      },
+      {
+        "word": "くつ",
+        "image": "assets/school-02.png"
+      },
+      {
+        "word": "ぼうし",
+        "image": "assets/school-03.png"
+      },
+      {
+        "word": "かばん",
+        "image": "assets/school-04.png"
+      },
+      {
+        "word": "のーと",
+        "image": "assets/school-05.png"
+      },
+      {
+        "word": "えんぴつ",
+        "image": "assets/school-06.png"
+      },
+      {
+        "word": "けしごむ",
+        "image": "assets/school-07.png"
+      },
+      {
+        "word": "はさみ",
+        "image": "assets/school-08.png"
+      },
+      {
+        "word": "のり",
+        "image": "assets/school-09.png"
+      },
+      {
+        "word": "ものさし",
+        "image": "assets/school-10.png"
+      }
+    ]
+  },
+  {
+    "key": "food",
+    "label": "たべもの",
+    "cards": [
+      {
+        "word": "ぱん",
+        "image": "assets/food-01.png"
+      },
+      {
+        "word": "すし",
+        "image": "assets/food-02.png"
+      },
+      {
+        "word": "もち",
+        "image": "assets/food-03.png"
+      },
+      {
+        "word": "たまご",
+        "image": "assets/food-04.png"
+      },
+      {
+        "word": "おにぎり",
+        "image": "assets/food-05.png"
+      },
+      {
+        "word": "うどん",
+        "image": "assets/food-06.png"
+      },
+      {
+        "word": "そば",
+        "image": "assets/food-07.png"
+      },
+      {
+        "word": "からあげ",
+        "image": "assets/food-08.png"
+      },
+      {
+        "word": "さらだ",
+        "image": "assets/food-09.png"
+      },
+      {
+        "word": "ぷりん",
+        "image": "assets/food-10.png"
+      }
+    ]
+  },
+  {
+    "key": "flowers",
+    "label": "はな",
+    "cards": [
+      {
+        "word": "ばら",
+        "image": "assets/flowers-01.png"
+      },
+      {
+        "word": "うめ",
+        "image": "assets/flowers-02.png"
+      },
+      {
+        "word": "さくら",
+        "image": "assets/flowers-03.png"
+      },
+      {
+        "word": "すみれ",
+        "image": "assets/flowers-04.png"
+      },
+      {
+        "word": "あさがお",
+        "image": "assets/flowers-05.png"
+      },
+      {
+        "word": "ひまわり",
+        "image": "assets/flowers-06.png"
+      },
+      {
+        "word": "たんぽぽ",
+        "image": "assets/flowers-07.png"
+      },
+      {
+        "word": "あじさい",
+        "image": "assets/flowers-08.png"
+      },
+      {
+        "word": "こすもす",
+        "image": "assets/flowers-09.png"
+      },
+      {
+        "word": "ちゅーりっぷ",
+        "image": "assets/flowers-10.png"
+      }
+    ]
+  }
+]
