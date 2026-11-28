@@ -177,16 +177,18 @@ function distance(a, b) {
 }
 
 function begin(event) {
-  if ((event.pointerType !== "pen" && event.pointerType !== "mouse") ||
-      event.button !== 0 || pending || paused.open || teacher.open || drawing ||
+  const touch = event.pointerType === "touch";
+  if (touch && (!$("touch-writing").checked || !event.isPrimary)) return;
+  if (event.button !== 0 || pending || paused.open || teacher.open ||
+      (drawing && !(drawing.touch && event.pointerType === "pen")) ||
       event.currentTarget !== current?.pad) return;
   const pad = current.pad;
   const point = coordinate(pad, event);
-  if (distance(point, current.points[0]) > 16) return;
+  cancelDrawing();
   event.preventDefault();
-  const ink = svg("path", { class: "ink", d: "M " + point.x + " " + point.y });
+  const ink = svg("path", { class: "ink", d: "M " + point.x + " " + point.y + " h .01" });
   current.ink.append(ink);
-  drawing = { pointer: event.pointerId, pad, ink, last: point, index: 0 };
+  drawing = { pointer: event.pointerId, pad, ink, last: point, touch, index: -1 };
   pad.setPointerCapture(event.pointerId);
 }
 
@@ -198,7 +200,7 @@ function record(point) {
   for (let i = 1; i <= pieces; i++) {
     const sample = { x: origin.x + (point.x - origin.x) * i / pieces,
       y: origin.y + (point.y - origin.y) * i / pieces };
-    if (distance(sample, points[attempt.index + 1] ?? points[attempt.index]) <= 11) {
+    if (distance(sample, points[attempt.index + 1] ?? points[attempt.index]) <= (attempt.index < 0 ? 24 : 14)) {
       if (attempt.index < points.length - 1) attempt.index++;
     }
   }
@@ -223,7 +225,7 @@ function end(event) {
   const moved = distance(attempt.last, points[0]);
   const shortStroke = points.length <= 5;
   if (attempt.index >= points.length - 2 &&
-      distance(attempt.last, points.at(-1)) <= 19 &&
+      distance(attempt.last, points.at(-1)) <= 22 &&
       (shortStroke ? moved > 2 : true)) {
     advanceStroke();
     return;
