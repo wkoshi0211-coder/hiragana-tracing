@@ -1,9 +1,9 @@
 const shops = [
-  ["ケーキ屋さん", "#c65071", ["いちごショート", "チョコケーキ", "ブルーベリータルト", "カップケーキ", "ロールケーキ"]],
-  ["花屋さん", "#338162", ["チューリップ", "ひまわり", "バラ", "あじさい", "デイジー"]],
-  ["ぬいぐるみ屋さん", "#a46a50", ["くま", "うさぎ", "あひる", "ぞう", "パンダ"]],
-  ["おもちゃ屋さん", "#5e69b0", ["ミニカー", "ボール", "こま", "積み木", "木琴"]],
-  ["おにぎり屋さん", "#b16d2e", ["梅", "鮭", "焼きおにぎり", "わかめ", "ゆかり"]],
+  ["ケーキ屋さん", ["いちごショート", "チョコケーキ", "ブルーベリータルト", "カップケーキ", "ロールケーキ"]],
+  ["花屋さん", ["チューリップ", "ひまわり", "バラ", "あじさい", "デイジー"]],
+  ["ぬいぐるみ屋さん", ["くま", "うさぎ", "あひる", "ぞう", "パンダ"]],
+  ["おもちゃ屋さん", ["ミニカー", "ボール", "こま", "積み木", "木琴"]],
+  ["おにぎり屋さん", ["梅", "鮭", "焼きおにぎり", "わかめ", "ゆかり"]],
 ];
 
 const start = 0.22;
@@ -20,7 +20,6 @@ const byId = id => document.getElementById(id);
 const course = document.querySelector(".course");
 const shelfPanel = document.querySelector(".wind-shelf");
 const buttons = [...document.querySelectorAll(".wind-controls button")];
-const wheels = [...document.querySelectorAll(".wheel")];
 const motion = matchMedia("(prefers-reduced-motion: reduce)");
 const rotor = byId("rotor").animate([{transform: "rotate(0deg)"}, {transform: "rotate(360deg)"}],
   {duration: 1800, iterations: Infinity});
@@ -41,9 +40,7 @@ function product(element, column, label) {
 
 function setPosition(position) {
   byId("car").style.left = position * 100 + "%";
-  byId("air").style.setProperty("--sail-x", (position * 100 - 5) + "%");
-  const rotation = "rotate(" + ((position - start) * 3900) + "deg)";
-  wheels.forEach(wheel => { wheel.style.transform = rotation; });
+  byId("air").style.setProperty("--sail-x", (position * 100 - 4.5) + "%");
 }
 
 function resetCar() {
@@ -55,11 +52,10 @@ function resetCar() {
 }
 
 function newShop() {
-  const [name, color] = shops[shop];
+  const [name] = shops[shop];
   byId("shop-name").textContent = name;
   byId("shop").setAttribute("aria-label", name);
-  byId("shop").style.setProperty("--shop-color", color);
-  product(byId("shop-sign"), 0, name + "の看板");
+  byId("shop").style.setProperty("--shop-art", "url(assets/wind-shop-" + shop + ".jpg)");
   shelfPanel.classList.remove("complete");
   byId("wind-shelf").replaceChildren(...Array.from({length: 5}, () => {
     const slot = document.createElement("div");
@@ -83,7 +79,7 @@ function newQuestion() {
   const position = stops[goal] * 100 + "%";
   byId("parking").style.left = position;
   byId("shop").style.left = position;
-  product(byId("cargo"), item, shops[shop][2][item]);
+  product(byId("cargo"), item, shops[shop][1][item]);
   resetCar();
   enableControls(true);
 }
@@ -100,7 +96,7 @@ function finish(position) {
 
   course.dataset.result = "correct";
   byId("cargo").hidden = true;
-  const name = shops[shop][2][item];
+  const name = shops[shop][1][item];
   const card = document.createElement("span");
   card.className = "product";
   product(card, item, name);
