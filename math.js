@@ -24,7 +24,7 @@ function start(task) {
     { key: "roller", icon: "📦", ends: ["", ""] },
   ];
   const colors = ["#cf4b68", "#397fbd", "#458b68", "#edab38", "#875aab"];
-  const sizes = ["34%", "49%", "65%"];
+  const sizes = ["4vmin", "6vmin", "8vmin"];
   const shapes = ["round", "triangle", "square"];
   const shapeLabels = ["丸", "三角", "四角"];
   const colorLabels = ["赤", "青", "緑", "黄", "紫"];
@@ -130,7 +130,19 @@ function start(task) {
       const base = { shape: pick(range(3)), color: pick(range(5)), size: 1 };
       const variation = shuffle(range(dimension === "color" ? 5 : 3)).slice(0, 3);
       const examples = variation.map((value) => ({ ...base, [dimension]: value }));
-      round = { examples, options: shuffle([0, 1, 2, pick(range(3)), pick(range(3))]), award: [examples[0]] };
+      const otherShapes = shuffle(range(shapes.length).filter((value) => value !== base.shape));
+      const otherColors = shuffle(range(colors.length).filter((value) => value !== base.color));
+      const matches = examples.map((spec, i) => ({ i, spec }));
+      // The extra choices differ from every model in at least two properties.
+      const distractors = range(2).map((i) => ({
+        i: null,
+        spec: {
+          shape: otherShapes[i],
+          color: otherColors[i],
+          size: i === 0 ? 0 : 2,
+        },
+      }));
+      round = { examples, options: shuffle([...matches, ...distractors]), award: [examples[0]] };
     } else if (task === "data") {
       const common = pick([3, 4]);
       const difference = pick([-1, 0, 1]);
@@ -196,9 +208,8 @@ function start(task) {
       column.append(model, target("shape-drop", i, shapeName(spec) + "を入れる枠"));
       lines.append(column);
     }
-    for (const i of round.options) {
-      const spec = round.examples[i];
-      bank.append(source("shape-chip", { i, spec }, shapeOf(spec), shapeName(spec)));
+    for (const option of round.options) {
+      bank.append(source("shape-chip", option, shapeOf(option.spec), shapeName(option.spec)));
     }
     return [lines, bank];
   }

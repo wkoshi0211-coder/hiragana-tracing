@@ -21,6 +21,7 @@ body{margin:0} [hidden]{display:none!important} h1,h2{margin:0} a{color:inherit}
 .shelf-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.55vmin;margin-top:1.4vmin;padding:.65vmin;background:#edf4f0;border-radius:7px;border-bottom:clamp(3px,.8vmin,7px) solid #c4a783}
 .shelf-slot{display:flex;align-items:center;justify-content:center;min-width:0;aspect-ratio:.8;border:1px dashed #91afaa;border-radius:5px;background:#fff}
 .shelf-slot.filled{border-style:solid;animation:arrive .25s ease-out}
+.shelf-slot .symbol-shape{max-width:77%}
 .shelf-slot img{width:85%;height:85%;min-width:0}.shelf-slot img:only-child{max-height:85%}.shelf-slot img:not(:only-child){width:48%}
 .shelf-overlay{position:absolute;inset:0;pointer-events:none;background:#fff;border-radius:inherit;padding:inherit;display:flex;flex-direction:column;justify-content:center;gap:1.1vmin;box-shadow:inset 0 0 0 3px #74a99a;animation:fade-shelf 1.35s both}
 .shelf-overlay p{margin:0;text-align:center;color:#2c7465;font-weight:700}
