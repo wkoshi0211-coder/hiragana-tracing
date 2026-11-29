@@ -41,6 +41,7 @@ function product(element, column, label) {
 
 function setPosition(position) {
   byId("car").style.left = position * 100 + "%";
+  byId("air").style.setProperty("--sail-x", (position * 100 - 5) + "%");
   const rotation = "rotate(" + ((position - start) * 3900) + "deg)";
   wheels.forEach(wheel => { wheel.style.transform = rotation; });
 }
