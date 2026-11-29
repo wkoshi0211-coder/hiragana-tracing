@@ -1,7 +1,7 @@
 import art from "./math-assets.js";
 
 const task = new URLSearchParams(location.search).get("task");
-const titles = { number: "ひとりに ひとつ", shape: "みほんと おなじに", measure: "とどく ほうを えらぼう", data: "ペアを つくろう" };
+const titles = { number: "ひとりに ひとつ", shape: "みほんと おなじに", measure: "つみきを そろえよう", data: "ペアを つくろう" };
 if (Object.hasOwn(titles, task)) start(task);
 
 function start(task) {
@@ -16,24 +16,21 @@ function start(task) {
   teacherEntry.textContent = titles[task];
   document.title = titles[task] + "｜数学";
 
-  const measureTypes = [
-    { key: "bridge", icon: "🚶", ends: ["", ""] },
-    { key: "track", icon: "🚃", ends: ["", ""] },
-    { key: "ladder", icon: "🧍", ends: ["🪟", ""] },
-    { key: "hose", icon: "💧", ends: ["🚰", "🌷"] },
-    { key: "roller", icon: "📦", ends: ["", ""] },
-  ];
+  const measureTypes = ["height", "length", "area"];
+  const measureNames = { height: "たかさ", length: "ながさ", area: "ひろさ" };
+  const areaSizes = [[3, 3], [3, 4], [4, 3], [4, 4], [4, 5], [5, 4], [5, 5]];
+  const lastMeasure = new Map();
   const colors = ["#cf4b68", "#397fbd", "#458b68", "#edab38", "#875aab"];
   const sizes = ["4vmin", "6vmin", "8vmin"];
   const shapes = ["round", "triangle", "square"];
   const shapeLabels = ["丸", "三角", "四角"];
   const colorLabels = ["赤", "青", "緑", "黄", "紫"];
   const sizeLabels = ["小さい", "中くらい", "大きい"];
-  const places = { number: 10, shape: 3, measure: 3 };
-  const shelfTitles = { number: "たべものの たな", shape: "かたちの たな", measure: "とどいた カード", data: "ペアの たな" };
+  const places = { number: 10, shape: 3 };
+  const shelfTitles = { number: "たべものの たな", shape: "かたちの たな", measure: "つみきの たな", data: "ペアの たな" };
   $("shelf-title").textContent = shelfTitles[task];
 
-  let slots, deck, round, cardIndex, count, batch, drag, overlay, hold, holdPointer;
+  let slots, deck, round, cardIndex, count, drag, overlay, hold, holdPointer;
   let blocked = false;
   let matched = new Set();
   let pieces = [];
@@ -109,12 +106,10 @@ function start(task) {
       return row;
     });
     shelfRows.replaceChildren(...rows);
-    const order = task === "measure" ? shuffle(range(5)) : shuffle(range(10));
-    if (task === "shape") {
+    if (task === "shape" || task === "measure") {
       deck = shuffle([...range(3), ...range(3), ...range(3), pick(range(3))]);
     } else {
-      deck = task === "measure" ? [...order, ...shuffle(order).sort((a, b) =>
-        Number(a === order.at(-1)) - Number(b === order.at(-1)))] : order;
+      deck = shuffle(range(10));
     }
     cardIndex = 0;
   }
@@ -122,7 +117,6 @@ function start(task) {
   function question() {
     blocked = false;
     count = 0;
-    batch = 0;
     matched = new Set();
     const choice = deck[cardIndex];
     if (task === "shape") {
@@ -149,9 +143,17 @@ function start(task) {
       const pair = [...art.pairs[choice]];
       if (Math.random() < .5) pair.reverse();
       round = { left: common + Number(difference < 0), right: common + Number(difference > 0), award: pair };
+    } else if (task === "measure") {
+      const type = measureTypes[choice];
+      const sizes = type === "area" ? areaSizes : range(7).map((i) =>
+        type === "height" ? [1, i + 4] : [i + 4, 1]);
+      const [cols, rows] = pick(sizes.filter((size) => size.join("x") !== lastMeasure.get(type)));
+      lastMeasure.set(type, cols + "x" + rows);
+      const total = cols * rows;
+      const initial = type === "area" ? 1 : 1 + pick(range(total - 2));
+      round = { type, cols, rows, total, initial, color: pick(range(colors.length)) };
     } else {
-      const asset = task === "number" ? art.food[choice] : art.measure[choice];
-      round = { award: [asset], type: measureTypes[choice] };
+      round = { award: [art.food[choice]] };
     }
     render();
   }
@@ -164,10 +166,9 @@ function start(task) {
 
   function showGuide() {
     const options = [...stage.querySelectorAll("[data-token]")];
-    const token = task === "measure"
-      ? options.find((el) => pieces[Number(el.dataset.token)].fits)
-      : task === "shape" ? options.find((el) => pieces[Number(el.dataset.token)].i === 0) : options[0];
-    const zone = stage.querySelector('[data-drop="0"]');
+    const token = task === "shape" ? options.find((el) => pieces[Number(el.dataset.token)].i === 0) : options[0];
+    const first = task === "measure" ? round.initial : 0;
+    const zone = stage.querySelector('[data-drop="' + first + '"]');
     if (!token || !zone || !stage.clientWidth) return;
     const stageRect = stage.getBoundingClientRect();
     const from = token.getBoundingClientRect();
@@ -214,34 +215,40 @@ function start(task) {
     return [lines, bank];
   }
 
+  function block() {
+    const cube = node("span", "building-block");
+    cube.style.setProperty("--block-color", colors[round.color]);
+    return cube;
+  }
+
+  function blockGrid(model) {
+    const grid = node("div", "block-grid " + round.type);
+    grid.style.setProperty("--columns", round.cols);
+    grid.style.setProperty("--rows", round.rows);
+    for (const i of range(round.total)) {
+      const filled = model || i < round.initial;
+      const cell = filled
+        ? node("div", "block-cell placed")
+        : target("block-cell", i, "積み木を置く場所");
+      if (round.type === "height") cell.style.gridRow = round.rows - i;
+      if (filled) cell.append(block());
+      if (!filled && round.type !== "area" && i > round.initial) cell.classList.add("waiting");
+      grid.append(cell);
+    }
+    return grid;
+  }
+
   function measureView() {
-    const asset = round.award[0];
-    const type = round.type;
-    const steps = node("div", "measure-steps");
-    steps.setAttribute("aria-label", "６か所の進み具合");
-    round.steps = range(6).map((i) => node("i", i < batch * 3 ? "lit" : ""));
-    steps.append(...round.steps);
-    const rows = range(3).map((i) => {
-      const row = node("div", "measure-row " + type.key);
-      const width = pick([54, 61, 69]);
-      const short = width - (batch ? pick([12, 17]) : pick([20, 26]));
-      row.style.setProperty("--gap-width", width + "%");
-      row.style.setProperty("--reach", width + "%");
-      const site = node("div", "measure-site");
-      const drop = target("measure-drop", i, asset.name + "を置く場所");
-      site.append(node("span", "measure-end end-a", type.ends[0]), node("span", "measure-end end-b", type.ends[1]), drop);
-      const choices = node("div", "measure-choice");
-      for (const fits of shuffle([true, false])) {
-        const length = fits ? width + 11 : short;
-        const choice = source("piece-option", { asset, row: i, fits, length }, picture(asset),
-          (fits ? "長い" : "短い") + asset.name);
-        choice.style.setProperty("--length", length + "%");
-        choices.append(choice);
-      }
-      row.append(site, choices);
-      return row;
-    });
-    return [...rows, steps];
+    const label = node("h2", "measure-label", measureNames[round.type]);
+    const board = node("div", "block-board " + round.type);
+    const model = node("div", "block-panel model-panel");
+    const work = node("div", "block-panel work-panel");
+    model.append(node("span", "block-caption", "みほん"), blockGrid(true));
+    work.append(node("span", "block-caption", "つくる"), blockGrid(false));
+    board.append(model, work);
+    const bank = node("div", "block-bank");
+    bank.append(source("block-token", {}, block(), "運ぶ積み木"));
+    return [label, board, bank];
   }
 
   function dataView() {
@@ -327,41 +334,23 @@ function start(task) {
     const item = pieces[Number(token.dataset.token)];
     const i = Number(zone.dataset.drop);
     if (task === "shape" && item.i !== i) return;
-    if (task === "measure" && item.row !== i) return;
-    if (task === "measure" && !item.fits) {
-      const shortPiece = picture(item.asset);
-      shortPiece.style.cssText = round.type.key === "ladder"
-        ? "height:60%;width:100%;align-self:end" : "width:66%;height:100%;justify-self:start";
-      if (!zone.firstChild) {
-        zone.append(shortPiece);
-        setTimeout(() => shortPiece.remove(), 500);
+    if (task === "measure") {
+      if (round.type !== "area" && i !== round.initial + count) return;
+      zone.classList.add("placed");
+      zone.replaceChildren(block());
+      count++;
+      if (count + round.initial === round.total) {
+        blocked = true;
+        stage.querySelector(".block-board").classList.add("matched");
+        setTimeout(finishQuestion, 520);
+      } else if (round.type !== "area") {
+        stage.querySelector('[data-drop="' + (round.initial + count) + '"]').classList.remove("waiting");
       }
       return;
     }
     zone.classList.add("placed");
     zone.replaceChildren(task === "shape" ? shapeOf(item.spec) : picture(item.asset));
     count++;
-    if (task === "measure") {
-      token.parentElement.querySelectorAll("[data-token]").forEach((el) => el.classList.add("spent"));
-      const actor = node("span", "measure-actor" + (round.type.key === "ladder" ? " climb" : ""), round.type.icon);
-      actor.setAttribute("aria-hidden", "true");
-      zone.parentElement.append(actor);
-      round.steps[batch * 3 + count - 1].classList.add("lit");
-      if (count === 3) {
-        blocked = true;
-        setTimeout(() => {
-          if (batch === 0) {
-            batch = 1;
-            count = 0;
-            blocked = false;
-            render();
-          } else {
-            finishQuestion();
-          }
-        }, 790);
-      }
-      return;
-    }
     token.classList.add("spent");
     if (task === "data") {
       matched.add(i);
@@ -385,7 +374,14 @@ function start(task) {
   function finishQuestion() {
     const slot = slots[cardIndex++];
     slot.classList.add("filled");
-    for (const asset of round.award) slot.append(task === "shape" ? shapeOf(asset) : picture(asset));
+    if (task === "measure") {
+      const icon = blockGrid(true);
+      icon.classList.add("shelf-blocks");
+      icon.setAttribute("aria-label", measureNames[round.type] + "の積み木");
+      slot.append(icon);
+    } else {
+      for (const asset of round.award) slot.append(task === "shape" ? shapeOf(asset) : picture(asset));
+    }
     if (cardIndex === 10) {
       overlay?.remove();
       overlay = node("div", "shelf-overlay");
