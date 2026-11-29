@@ -150,7 +150,7 @@ function start(task) {
       const [cols, rows] = pick(sizes.filter((size) => size.join("x") !== lastMeasure.get(type)));
       lastMeasure.set(type, cols + "x" + rows);
       const total = cols * rows;
-      const initial = type === "area" ? 1 : 1 + pick(range(total - 2));
+      const initial = 1;
       round = { type, cols, rows, total, initial, color: pick(range(colors.length)) };
     } else {
       round = { award: [art.food[choice]] };
