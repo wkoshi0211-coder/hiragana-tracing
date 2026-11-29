@@ -8,7 +8,7 @@
 #shop{bottom:46%;width:min(25cqw,195px,69cqh);height:auto;aspect-ratio:1.52;--shop-color:#b84d66}
 .awning{position:absolute;z-index:1;inset:0 -3% auto;height:24%;border-radius:9px 9px 4px 4px;background:repeating-linear-gradient(90deg,var(--shop-color) 0 14%,#fff6db 14% 28%);box-shadow:0 4px 0 #1e404524}
 .shop-front{position:absolute;inset:9% 0 0;background:#ffe6c6;border:2px solid #785a45;border-radius:10px 10px 0 0}
-.product{aspect-ratio:1;background-image:url(assets/wind-products.jpg);background-size:500% 500%;background-position:var(--product-x) var(--product-y);border-radius:15%;background-color:#faf6e8}
+.product{aspect-ratio:1;background-image:url(assets/wind-products-alpha.png);background-size:500% 500%;background-position:var(--product-x) var(--product-y);border-radius:15%}
 #shop-sign{position:absolute;top:19%;right:12%;width:28%;box-shadow:0 0 0 2px var(--shop-color)}
 #display-window{position:absolute;left:7%;bottom:8%;width:53%;height:64%;display:grid;place-items:center;border:2px solid #785a45;border-radius:4px;background:#a9dce8}
 #delivered{height:94%;width:auto;max-width:94%}
