@@ -1,0 +1,9 @@
+.rubber-workspace{grid-template-columns:minmax(0,1fr) clamp(66px,13vmin,116px)}
+.rubber-stage{display:block;padding:3px}
+#field{display:block;width:100%;height:100%;border-radius:inherit;touch-action:none}
+.rubber-shelf{display:grid;padding:clamp(4px,1vmin,9px)}
+#balls{display:grid;grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(3px,1vmin,8px);min-height:0}
+#balls .shelf-slot{aspect-ratio:auto;min-height:0;background:#fff2d9;border:1px solid #d8b588;border-bottom:4px solid #b48a5c;container-type:size}
+#balls .filled::after{content:"";width:min(76cqh,76cqw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 3%,#ebf4f7 15%,#aabec9 38%,#536b79 76%,#263d49);box-shadow:0 2px 4px #33454e66}
+.rubber-shelf.complete{box-shadow:inset 0 0 0 4px #74ad78}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
