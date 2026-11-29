@@ -1,0 +1,52 @@
+.wind-workspace{grid-template-columns:minmax(0,3fr) minmax(0,1fr)}
+.wind-stage{grid-template-rows:minmax(0,1fr) auto;align-content:stretch;gap:2vmin}
+.course{position:relative;overflow:hidden;border-radius:14px;background:linear-gradient(#dfedf6 58%,#dfefd8 58%);isolation:isolate}
+.road{position:absolute;inset:71% 0 0;background:#607b86;border-top:4px solid #42616b}
+#parking,#shop,#car{position:absolute;transform:translateX(-50%)}
+#parking{width:14%;height:19%;bottom:7%;background:#a8e8a8;border:3px solid #3f8c58;border-radius:8px;box-shadow:0 0 0 1px #1b5339}
+.course[data-result="correct"] #parking{background:#e4ffa5;box-shadow:0 0 0 4px #3c9b62}
+#shop{bottom:29%;width:clamp(48px,19cqw,148px);height:min(50%,32cqw);--shop-color:#b84d66}
+.awning{position:absolute;z-index:1;inset:0 -3% auto;height:24%;border-radius:12px 12px 6px 6px;background:repeating-linear-gradient(90deg,var(--shop-color) 0 14%,#fff6db 14% 28%);box-shadow:0 4px 0 #1e404524}
+.shop-front{position:absolute;inset:9% 0 0;background:#ffe6c6;border:2px solid #785a45;border-radius:10px 10px 0 0}
+.product{aspect-ratio:1;background-image:url(assets/wind-products.jpg);background-size:500% 500%;background-position:var(--product-x) var(--product-y);border-radius:15%;background-color:#faf6e8}
+#shop-sign{position:absolute;top:20%;left:10%;width:38%;box-shadow:0 0 0 2px var(--shop-color)}
+#display-window{position:absolute;left:8%;bottom:7%;width:43%;height:35%;display:grid;place-items:center;border:2px solid #785a45;border-radius:4px;background:#a9dce8}
+#delivered{width:min(82%,5.5cqw)}
+.door{position:absolute;right:9%;bottom:0;width:37%;height:59%;border:3px solid #785a45;border-bottom:0;border-radius:6px 6px 0 0;background:#fff4db}
+.door::after{content:"";position:absolute;right:14%;top:55%;width:15%;aspect-ratio:1;border-radius:50%;background:#785a45}
+.blower{position:absolute;left:2%;bottom:16%;width:11%;height:44%;background:linear-gradient(#376779,#376779) center bottom/15% 80% no-repeat}
+.blower::after{content:"";position:absolute;inset:auto 0 0;height:9%;border-radius:5px;background:#224553}
+.fan-head{position:absolute;top:0;left:7%;width:88%;aspect-ratio:1;border:clamp(2px,.65cqw,5px) solid #224553;border-radius:50%;overflow:hidden;background:#c2e5eb;transform:scaleX(.91)}
+#rotor,.guard{position:absolute;inset:0;border-radius:50%}
+#rotor i{position:absolute;left:50%;top:50%;width:46%;height:24%;transform-origin:0 0;border-radius:12% 80% 45% 63%;background:#1583a2;transform:rotate(var(--angle))}
+#rotor i:nth-child(1){--angle:0deg}
+#rotor i:nth-child(2){--angle:90deg}
+#rotor i:nth-child(3){--angle:180deg}
+#rotor i:nth-child(4){--angle:270deg}
+.guard{background:repeating-radial-gradient(circle,transparent 0 15%,#254d6252 16% 18%,transparent 19% 23%)}
+.guard::after{content:"";position:absolute;inset:42%;border-radius:50%;background:#224553}
+#air{position:absolute;left:13%;top:45%;width:28%;height:24%;display:grid;align-items:center;grid-template-rows:repeat(3,1fr);pointer-events:none}
+#air i,.wind-controls i{border-top:3px solid #13708e;border-radius:50%}
+#air i{display:none;width:58%;height:46%;animation:wind-flow var(--gust) linear infinite}
+#air i:nth-child(2){grid-row:2}
+#air i:nth-child(3){grid-row:3}
+#air[data-level="0"] i:nth-child(2),#air[data-level="1"] i:nth-child(-n+2),#air[data-level="2"] i{display:block}
+@keyframes wind-flow{from{transform:translateX(0);opacity:1}to{transform:translateX(65%);opacity:.35}}
+#car{bottom:11%;width:12%;height:31%;will-change:left}
+.sail{position:absolute;left:7%;bottom:31%;width:57%;height:65%;background:#fff0a7;border-left:3px solid #674e38;clip-path:polygon(0 0,100% 78%,0 100%)}
+#cargo{position:absolute;width:60%;right:1%;bottom:32%;box-shadow:0 1px 3px #352c2344}
+.chassis{position:absolute;bottom:14%;width:100%;height:22%;border-radius:6px;background:#177892;border-bottom:3px solid #164b61}
+.wheel{position:absolute;bottom:0;left:12%;width:25%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#a4b7bd 0 25%,#253c4a 28%);will-change:transform}
+.wheel:last-child{left:auto;right:12%}
+.wind-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(6px,1.5cqw,16px)}
+.wind-controls button{appearance:none;display:grid;place-items:center;align-content:center;gap:3px;min-height:clamp(48px,13cqh,93px);padding:4px;background:#f0fafb;border:2px solid #6198a7;border-radius:13px;color:#234957;font:700 clamp(12px,2.9vmin,22px) system-ui;touch-action:manipulation}
+.wind-controls button[aria-pressed="true"]{background:#d1eef4;border-color:#146e8a;box-shadow:inset 0 0 0 2px #146e8a}
+.wind-controls button[aria-disabled="true"]{cursor:default}
+.wind-controls span{display:flex;flex-direction:column;justify-content:center;width:clamp(22px,7cqw,62px);height:22px}
+.wind-controls i{height:6px}
+.wind-shelf .shelf-slot{aspect-ratio:1}
+.wind-shelf .product{width:94%}
+.wind-shelf .shelf-row{margin:0}
+.wind-status{position:absolute;left:1rem;right:1rem;top:73%;margin:0;text-align:center;font-weight:700;color:#22704e}
+.wind-shelf.complete{box-shadow:inset 0 0 0 4px #79bd82}
+@media (prefers-reduced-motion:reduce){#air i,.wind-shelf .shelf-slot{animation:none}}

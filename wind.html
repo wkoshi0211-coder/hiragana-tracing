@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>風の働き｜理科</title>
+<link rel="stylesheet" href="math.css?v=4">
+<link rel="stylesheet" href="wind.css">
+<script type="module" src="wind.js"></script>
+</head>
+<body class="menu-page">
+<div id="activity">
+<header><h1 id="teacher-entry">かぜで とどけよう</h1></header>
+<main class="workspace wind-workspace" aria-label="風の働き">
+<section class="stage wind-stage">
+<div class="course" aria-label="送風機と配達コース">
+<div class="road" aria-hidden="true"></div>
+<div id="parking" aria-label="店の前の停車枠"></div>
+<div id="shop"><div class="awning"></div><div class="shop-front"><div id="shop-sign" class="product"></div><div id="display-window"><div id="delivered" class="product" hidden></div></div><div class="door"></div></div></div>
+<div class="blower" aria-label="送風機"><div class="fan-head"><div id="rotor"><i></i><i></i><i></i><i></i></div><div class="guard"></div></div></div>
+<div id="air" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="car" aria-label="帆の付いた配達車"><div class="sail"></div><div id="cargo" class="product"></div><div class="chassis"></div><div class="wheel"></div><div class="wheel"></div></div>
+</div>
+<div class="wind-controls" aria-label="風の強さ">
+<button type="button" data-level="0" aria-label="弱い風"><span aria-hidden="true"><i></i></span>弱</button>
+<button type="button" data-level="1" aria-label="中くらいの風"><span aria-hidden="true"><i></i><i></i></span>中</button>
+<button type="button" data-level="2" aria-label="強い風"><span aria-hidden="true"><i></i><i></i><i></i></span>強</button>
+</div>
+</section>
+<aside class="shelf wind-shelf" aria-label="届いた商品の棚"><h2 id="shop-name"></h2><div class="shelf-row" id="wind-shelf"></div><p class="wind-status" id="wind-status" aria-live="polite"></p></aside>
+</main>
+<div id="rotate">iPadを横向きにしてください</div>
+<dialog id="teacher"><h2>先生のメニュー</h2><div class="actions"><button type="button" id="resume" autofocus>課題にもどる</button><a href="science.html">理科の課題を選ぶ</a><a href="./">教科選択にもどる</a></div></dialog>
+</div>
+</body>
+</html>
