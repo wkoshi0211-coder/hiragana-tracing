@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>理科｜教科別学習</title><link rel="stylesheet" href="math.css?v=4"><link rel="stylesheet" href="science.css"><script type="module" src="science.js"></script></head>
+<body class="menu-page">
+<main class="menu" id="science-menu"><a href="./" class="back">‹ 教科選択</a><h1>理科</h1><div class="menu-grid">
+<a href="?task=living"><span class="menu-icon" aria-hidden="true">🐞 🌻</span><span>生き物</span></a>
+</div></main>
+<div id="activity" hidden>
+<header><h1 id="teacher-entry">おなじ いきものを みつけよう</h1></header>
+<main class="workspace" aria-label="生き物の写真合わせ">
+<section class="stage science-stage" id="stage">
+  <div class="photo-model"><span>みほん</span><div id="sample" class="photo-frame"></div></div>
+  <div class="photo-target photo-frame" id="target" aria-label="見本に合う写真を運ぶ枠"></div>
+  <div id="choices" aria-label="写真の選択肢"></div>
+</section>
+<aside class="shelf" id="shelf" aria-label="完成した課題のカード"><h2 id="shelf-title"></h2><div id="shelf-rows"></div></aside>
+</main>
+<div id="rotate">iPadを横向きにしてください</div>
+<dialog id="teacher"><h2>先生のメニュー</h2>
+<div class="actions"><button id="resume" type="button" autofocus>課題にもどる</button><a href="science.html">理科の課題を選ぶ</a><a href="./">教科選択にもどる</a><a href="science-photo-credits.html" target="_blank" rel="noopener">写真の出典</a></div></dialog>
+</div></body></html>

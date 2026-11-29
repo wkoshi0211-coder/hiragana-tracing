@@ -1,0 +1,15 @@
+.science-stage{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:2.2cqh 2cqw}
+.photo-model{display:grid;gap:1cqh;text-align:center;font-weight:700;font-size:clamp(12px,2.6vmin,22px)}
+.photo-frame{display:grid;place-items:center;min-width:0;height:34cqh;padding:.5cqh;border-radius:11px;background:#edf4f1;overflow:hidden}
+.photo-frame img,.science-option img{height:100%;width:100%;min-height:0;object-fit:contain}
+.photo-target{border:2px dashed #65999a;background:#f2f9f7}
+.photo-target.over{border-color:#257d84;outline:3px solid #9dccca;outline-offset:1px}
+#choices{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.25cqw;padding:1.15cqh 1cqw;background:#eaf2ef;border-radius:13px}
+.science-option{width:100%;height:25cqh;min-width:0;display:grid;place-items:center;padding:.5cqh;border:1px solid #c2d7d2;border-radius:9px;background:white}
+.science-option.returning{animation:photo-return .23s ease-out}
+@keyframes photo-return{from{opacity:.45}to{opacity:1}}
+#shelf .shelf-slot img{width:95%;height:94%}
+#stage .photo-hint{position:absolute;pointer-events:none;z-index:2;line-height:1;color:#267c81;text-shadow:0 1px 4px white;font-size:clamp(20px,4.5vmin,39px);animation:photo-hint 1.3s ease-in-out both}
+@keyframes photo-hint{0%,100%{opacity:0}22%,76%{opacity:1}76%,100%{transform:translate(var(--dx),var(--dy))}}
+@media(prefers-reduced-motion:reduce){#stage .photo-hint{display:none}.science-option.returning{animation:none}}
+
