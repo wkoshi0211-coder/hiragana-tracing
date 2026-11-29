@@ -39,8 +39,12 @@ function product(element, column, label) {
 }
 
 function setPosition(position) {
-  byId("car").style.left = position * 100 + "%";
-  byId("air").style.setProperty("--sail-x", (position * 100 - 4.5) + "%");
+  const car = byId("car");
+  car.style.left = position * 100 + "%";
+  byId("air").style.setProperty("--car-x", car.style.left);
+  const wheelRadius = car.offsetWidth * 0.09;
+  const travel = (position - start) * course.clientWidth;
+  car.style.setProperty("--wheel-turn", (wheelRadius > 0 ? travel / wheelRadius : 0) + "rad");
 }
 
 function resetCar() {
