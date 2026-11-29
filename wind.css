@@ -5,13 +5,13 @@
 #parking,#shop,#car{position:absolute;transform:translateX(-50%)}
 #parking{width:14%;height:19%;bottom:10%;background:#a8e8a8;border:3px solid #3f8c58;border-radius:8px;box-shadow:0 0 0 1px #1b5339}
 .course[data-result="correct"] #parking{background:#e4ffa5;box-shadow:0 0 0 4px #3c9b62}
-#shop{bottom:46%;width:clamp(56px,22cqw,174px);height:min(50%,32cqw);--shop-color:#b84d66}
-.awning{position:absolute;z-index:1;inset:0 -3% auto;height:24%;border-radius:12px 12px 6px 6px;background:repeating-linear-gradient(90deg,var(--shop-color) 0 14%,#fff6db 14% 28%);box-shadow:0 4px 0 #1e404524}
+#shop{bottom:46%;width:min(25cqw,195px,69cqh);height:auto;aspect-ratio:1.52;--shop-color:#b84d66}
+.awning{position:absolute;z-index:1;inset:0 -3% auto;height:24%;border-radius:9px 9px 4px 4px;background:repeating-linear-gradient(90deg,var(--shop-color) 0 14%,#fff6db 14% 28%);box-shadow:0 4px 0 #1e404524}
 .shop-front{position:absolute;inset:9% 0 0;background:#ffe6c6;border:2px solid #785a45;border-radius:10px 10px 0 0}
 .product{aspect-ratio:1;background-image:url(assets/wind-products.jpg);background-size:500% 500%;background-position:var(--product-x) var(--product-y);border-radius:15%;background-color:#faf6e8}
 #shop-sign{position:absolute;top:19%;right:12%;width:28%;box-shadow:0 0 0 2px var(--shop-color)}
 #display-window{position:absolute;left:7%;bottom:8%;width:53%;height:64%;display:grid;place-items:center;border:2px solid #785a45;border-radius:4px;background:#a9dce8}
-#delivered{width:min(92%,10cqw,25cqh);max-height:94%}
+#delivered{height:94%;width:auto;max-width:94%}
 .door{position:absolute;right:7%;bottom:0;width:28%;height:45%;border:3px solid #785a45;border-bottom:0;border-radius:6px 6px 0 0;background:#fff4db}
 .door::after{content:"";position:absolute;right:14%;top:55%;width:15%;aspect-ratio:1;border-radius:50%;background:#785a45}
 .blower{position:absolute;left:2%;bottom:10%;width:13%;height:21%;background:linear-gradient(#376779,#376779) center bottom/16% 100% no-repeat}
