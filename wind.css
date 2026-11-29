@@ -44,9 +44,10 @@
 .wind-controls button[aria-disabled="true"]{cursor:default}
 .wind-controls span{display:flex;flex-direction:column;justify-content:center;width:clamp(22px,5cqw,36px);height:22px}
 .wind-controls i{height:6px}
-.wind-shelf .shelf-slot{aspect-ratio:1}
-.wind-shelf .product{width:94%}
-.wind-shelf .shelf-row{margin:0}
-.wind-status{position:absolute;left:1rem;right:1rem;top:73%;margin:0;text-align:center;font-weight:700;color:#22704e}
+.wind-shelf{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(4px,1vmin,9px);text-align:center}
+.wind-shelf .shelf-row{grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(5,minmax(0,1fr));gap:clamp(2px,.65vmin,6px);min-height:0;margin:0;padding:0;border:0;background:none}
+.wind-shelf .shelf-slot{container-type:size;aspect-ratio:auto;min-height:0;background:#fff9ee;border:1px solid #d7bd98;border-bottom:clamp(2px,.55vmin,5px) solid #c4a783;border-radius:5px}
+.wind-shelf .product{width:min(91cqh,88cqw)}
+.wind-status{min-height:1.5em;margin:0;text-align:center;font-size:clamp(12px,2.3vmin,18px);font-weight:700;color:#22704e}
 .wind-shelf.complete{box-shadow:inset 0 0 0 4px #79bd82}
 @media (prefers-reduced-motion:reduce){#air i,.wind-shelf .shelf-slot{animation:none}}
