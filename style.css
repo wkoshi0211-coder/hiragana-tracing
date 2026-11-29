@@ -40,14 +40,26 @@ main { display: grid; grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr); g
 .ink { stroke: #204e60; stroke-width: 4.5; }
 .start { fill: #28848b; stroke: white; stroke-width: 1.2; pointer-events: none; }
 .shelf { display: flex; flex-direction: column; gap: clamp(10px, 3vmin, 26px); padding: clamp(12px, 2vw, 25px); justify-content: center; }
-#shelves { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: clamp(9px, 3vmin, 25px); }
+.shelf-rows { display: grid; grid-template-rows: repeat(2, minmax(0, 1fr)); gap: clamp(9px, 3vmin, 25px); }
 .row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(3px, .6vw, 8px); background: #f1f7f5; padding: 6px 5px; border-radius: 12px; border-bottom: 8px solid #c6ab87; }
 .slot { min-width: 0; background: white; border: 1px dashed #bfd2cf; border-radius: 9px; aspect-ratio: 0.74; display: flex; align-items: center; justify-content: center; flex-direction: column; overflow: hidden; }
 .slot.filled { border-style: solid; animation: arrive .25s ease-out; }
 .slot img { width: 94%; height: auto; aspect-ratio: 1; object-fit: contain; }
 .slot span { font-size: clamp(7px, 1vw, 13px); line-height: 1.2; text-align: center; overflow-wrap: anywhere; }
-#complete { color: #276a62; text-align: center; font-weight: bold; }
-.shelf.ready { box-shadow: inset 0 0 0 3px #83b6a7; }
+#shelf { position: relative; }
+.completed-shelf {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 3px #83b6a7;
+  animation: completed-shelf 1.5s both;
+}
+.completed-shelf .slot { animation: none; }
+.completed-shelf p { color: #276a62; text-align: center; font-weight: bold; }
+@keyframes completed-shelf { 80% { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .completed-shelf { animation-timing-function: steps(1, end); }
+}
 #portrait { display: none; }
 dialog { border: 1px solid #bfd1d4; border-radius: 21px; color: inherit; padding: 28px; }
 dialog h2 { margin-bottom: 18px; }

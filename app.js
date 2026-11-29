@@ -42,8 +42,7 @@ let groupIndex = initialGroup;
 let deck, cardIndex, characterIndex, strokeIndex, letters, pads, slots;
 let current = null;
 let drawing = null;
-let pending = null;
-let timer = 0;
+let completedShelf;
 
 function cancelDrawing() {
   if (!drawing) return;
@@ -55,33 +54,16 @@ function cancelDrawing() {
   }
 }
 
-function schedule(delay, action) {
-  pending = { delay, action };
-  arm();
-}
-
-function arm() {
-  if (!pending || paused.open || teacher.open) return;
-  timer = setTimeout(() => {
-    const { action } = pending;
-    pending = null;
-    timer = 0;
-    action();
-  }, pending.delay);
-}
-
 function loadShelf(index) {
   cancelDrawing();
-  clearTimeout(timer);
-  pending = null;
+  completedShelf?.remove();
+  completedShelf = null;
   groupIndex = index;
   theme.value = index;
   const group = groups[index];
   deck = shuffle(group.cards);
   cardIndex = 0;
   $("shelf-name").textContent = group.label + "の たな";
-  $("complete").hidden = true;
-  $("shelf").classList.remove("ready");
   slots = [];
   const rows = Array.from({ length: 2 }, () => {
     const row = document.createElement("div");
@@ -179,7 +161,7 @@ function distance(a, b) {
 function begin(event) {
   const touch = event.pointerType === "touch";
   if (touch && (!$("touch-writing").checked || !event.isPrimary)) return;
-  if (event.button !== 0 || pending || paused.open || teacher.open ||
+  if (event.button !== 0 || paused.open || teacher.open ||
       (drawing && !(drawing.touch && event.pointerType === "pen")) ||
       event.currentTarget !== current?.pad) return;
   const pad = current.pad;
@@ -188,7 +170,8 @@ function begin(event) {
   event.preventDefault();
   const ink = svg("path", { class: "ink", d: "M " + point.x + " " + point.y + " h .01" });
   current.ink.append(ink);
-  drawing = { pointer: event.pointerId, pad, ink, first: point, last: point, touch, index: -1 };
+  drawing = { pointer: event.pointerId, pad, ink, first: point, last: point, touch,
+    index: distance(point, current.points[0]) <= 24 ? 0 : -1 };
   pad.setPointerCapture(event.pointerId);
 }
 
@@ -196,7 +179,7 @@ function record(point) {
   const attempt = drawing;
   const { points } = current;
   const origin = attempt.last;
-  const pieces = Math.max(1, Math.ceil(distance(origin, point) / 3));
+  const pieces = Math.max(1, Math.ceil(distance(origin, point) / 2));
   for (let i = 1; i <= pieces; i++) {
     const sample = { x: origin.x + (point.x - origin.x) * i / pieces,
       y: origin.y + (point.y - origin.y) * i / pieces };
@@ -211,9 +194,11 @@ function record(point) {
 function move(event) {
   if (drawing?.pointer !== event.pointerId) return;
   const samples = event.getCoalescedEvents?.();
-  for (const sample of samples?.length ? samples : [event]) {
+  for (const sample of samples ?? []) {
     record(coordinate(drawing.pad, sample));
   }
+  const point = coordinate(drawing.pad, event);
+  if (distance(drawing.last, point) > 0) record(point);
 }
 
 function end(event) {
@@ -239,7 +224,8 @@ function end(event) {
 }
 
 function cancelPointer(event) {
-  if (drawing?.pointer !== event.pointerId) return;
+  if (drawing?.pointer !== event.pointerId || event.currentTarget !== drawing.pad) return;
+  if (event.type === "lostpointercapture" && drawing.pad.hasPointerCapture(event.pointerId)) return;
   cancelDrawing();
   resetCue(true);
 }
@@ -274,11 +260,24 @@ function finishCard() {
   slots[cardIndex].classList.add("filled");
   cardIndex++;
   if (cardIndex === deck.length) {
-    $("shelf").classList.add("ready");
-    $("complete").hidden = false;
-    schedule(1500, () => loadShelf((groupIndex + 1) % groups.length));
+    const celebration = document.createElement("div");
+    celebration.className = "shelf completed-shelf";
+    celebration.setAttribute("aria-hidden", "true");
+    const title = document.createElement("h2");
+    title.textContent = $("shelf-name").textContent;
+    const rows = $("shelves").cloneNode(true);
+    rows.removeAttribute("id");
+    const message = document.createElement("p");
+    message.textContent = "できあがり！";
+    celebration.append(title, rows, message);
+    loadShelf((groupIndex + 1) % groups.length);
+    completedShelf = celebration;
+    $("shelf").append(celebration);
+    celebration.addEventListener("animationend", (event) => {
+      if (event.target === celebration) celebration.remove();
+    });
   } else {
-    schedule(330, showCard);
+    showCard();
   }
 }
 
@@ -295,7 +294,6 @@ teacherEntry.addEventListener("pointerdown", (event) => {
   holdTimer = setTimeout(() => {
     clearHold();
     cancelDrawing();
-    clearTimeout(timer);
     theme.value = groupIndex;
     teacher.showModal();
   }, 2000);
@@ -312,10 +310,8 @@ $("apply-theme").addEventListener("click", () => {
   if (next !== groupIndex) loadShelf(next);
   teacher.close();
 });
-teacher.addEventListener("close", arm);
 $("pause").addEventListener("click", () => {
   cancelDrawing();
-  clearTimeout(timer);
   paused.showModal();
   teacher.close();
 });
@@ -324,7 +320,6 @@ $("restart").addEventListener("click", () => {
   loadShelf(groupIndex);
   paused.close();
 });
-paused.addEventListener("close", arm);
 
 loadShelf(groupIndex);
 
