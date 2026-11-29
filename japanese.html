@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#edf3f5">
+<meta name="description" content="絵を見て、名前をなぞり、カードを棚に集めるひらがなの学習課題。">
+<title>ひらがな なぞり</title>
+<link rel="stylesheet" href="style.css?v=7">
+<script type="module" src="app.js?v=8"></script>
+</head>
+<body>
+<header><h1 id="teacher-entry">ひらがな なぞり</h1></header>
+<main id="lesson" aria-label="国語の課題">
+  <section class="practice" aria-label="なぞる">
+    <img id="picture" alt="" draggable="false">
+    <div id="writing"></div>
+  </section>
+  <section class="shelf" id="shelf" aria-label="カードの棚">
+    <h2 id="shelf-name"></h2>
+    <div id="shelves" class="shelf-rows"></div>
+  </section>
+</main>
+<div id="portrait">iPadを横向きにしてください</div>
+<dialog id="teacher">
+  <h2>先生のメニュー</h2>
+  <div class="controls">
+    <select id="theme" aria-label="棚のテーマ"></select>
+    <button id="apply-theme" type="button">テーマを変更</button>
+  </div>
+  <label><input type="checkbox" id="touch-writing" checked> 指・タッチ式ペンで書く</label>
+  <div class="controls">
+    <button id="teacher-back" type="button" autofocus>課題にもどる</button>
+    <button id="pause" type="button">おわる</button>
+    <a class="subject-back" href="./">教科選択にもどる</a>
+  </div>
+</dialog>
+<dialog id="paused">
+  <h2>おしまい</h2>
+  <button id="resume" type="button">つづける</button>
+  <button id="restart" type="button">はじめから</button>
+</dialog>
+<noscript>この課題にはJavaScriptが必要です。</noscript>
+</body>
+</html>
+
+
