@@ -1,0 +1,24 @@
+.town-workspace{grid-template-columns:minmax(0,1fr) minmax(120px,22%);touch-action:none}
+.town-map{position:relative;isolation:isolate;min-height:0;overflow:hidden;border:1px solid #cbd8ca;border-radius:16px;background:#f4f2e4;container-type:size}
+.town-map svg{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.map-green{fill:#deead2}.street-edge{stroke:#b5b0a4;stroke-width:22}.street{stroke:#fffdf4;stroke-width:16}
+.main-road{stroke:#a9d1e2;stroke-width:21}.road-line{stroke:#fffdf4;stroke-width:2;stroke-dasharray:9 7}
+.rail-bed{stroke:#e7decf;stroke-width:16}.rail-ties{stroke:#806e60;stroke-width:15;stroke-dasharray:3 9}.rail{stroke:#53483d;stroke-width:2}
+.north,.route{position:absolute;font-size:clamp(10px,2.2cqh,18px);font-weight:700}
+.north{top:2%;left:2%}.route{top:50%;right:31%;background:#d6ecf5;border-radius:6px;padding:2px 5px}
+.town-place{position:absolute;width:25%;max-height:20%;border:0;padding:0;background:none;color:#233c35;transform:translateX(-50%);display:grid;justify-items:center;align-content:start;gap:2px;font:600 clamp(9px,2cqh,16px)/1.12 system-ui;text-align:center}
+.town-place img{width:100%;height:13.5cqh;object-fit:contain;border-radius:7px;border:2px solid #fffdf5;background:#fffdf5}
+.town-place span{background:#fffdf5;padding:2px 4px;border-radius:4px}
+.town-place.over img{border-color:#3a8a80;box-shadow:0 0 0 3px #3a8a80}
+.town-place.matched img{border-color:#64a878}
+.town-place.retry img{border-color:#ddaf60}
+.town-side{display:grid;align-content:center;justify-items:center;gap:clamp(8px,2vmin,18px);min-width:0;padding:9px;border-radius:16px;border:1px solid #cbd8ca;background:#fff}
+.photo-tray{width:100%;min-height:min(20vh,145px);display:grid;place-items:center}
+.photo-card,.photo-drag{display:block;width:100%;aspect-ratio:1.45;object-fit:contain;background:#fff;border:3px solid #468a83;border-radius:9px;box-shadow:0 3px 8px #28534b33}
+.photo-card{cursor:grab;touch-action:none}.photo-card.grabbed{opacity:.22}
+.photo-drag{position:fixed;z-index:150;pointer-events:none;transform:translate(-50%,-50%);max-width:none}
+.progress-dots{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.progress-dots i{width:clamp(10px,2.4vmin,20px);aspect-ratio:1;border-radius:50%;background:#e0ece8;border:1px solid #9dbab0}
+.progress-dots .filled{background:#58a67d;border-color:#367451}
+#again{width:52px;height:48px;border-radius:10px;background:#edf6f1;border:1px solid #83b8a8;font:700 28px system-ui;color:#256a55}
+.town-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

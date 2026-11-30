@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>町の様子｜社会</title><link rel="stylesheet" href="math.css?v=4"><link rel="stylesheet" href="town.css"><script type="module" src="town.js"></script></head>
+<body class="menu-page"><div id="activity">
+<header><h1 id="teacher-entry">まちの ようす</h1></header>
+<main class="workspace town-workspace">
+<section class="town-map" id="map" aria-label="岡山東支援学校の周りの絵地図">
+<svg viewBox="0 0 800 700" preserveAspectRatio="none" aria-hidden="true">
+<path class="map-green" d="M0 0H173Q139 62 0 108ZM0 330Q100 307 141 361T262 438L230 700H0Z"/>
+<path class="street-edge" d="M135 142Q121 169 124 195Q127 226 162 235H300Q336 235 361 216Q386 197 425 197H774"/>
+<path class="street" d="M135 142Q121 169 124 195Q127 226 162 235H300Q336 235 361 216Q386 197 425 197H774"/>
+<path class="main-road" d="M566 0V485Q566 520 537 565Q526 589 557 599H684Q708 599 708 623"/>
+<path class="road-line" d="M566 0V485Q566 520 537 565Q526 589 557 599H684Q708 599 708 623"/>
+<path class="rail-bed" d="M0 535L800 506"/><path class="rail-ties" d="M0 535L800 506"/><path class="rail" d="M0 531L800 502M0 539L800 510"/>
+</svg>
+<span class="north" aria-hidden="true">↑ 北</span><span class="route">81号線</span>
+</section>
+<aside class="town-side" aria-label="地図に置く写真">
+<div class="photo-tray" id="tray"></div>
+<div class="progress-dots" id="progress" aria-hidden="true"></div>
+<button id="again" type="button" hidden aria-label="もう一度">↻</button>
+<p id="status" class="town-sr" aria-live="polite"></p>
+</aside>
+</main>
+<div id="rotate">iPadを横向きにしてください</div>
+<dialog id="teacher"><h2>先生のメニュー</h2><div class="actions"><button type="button" id="resume" autofocus>課題にもどる</button><a href="social.html">社会の課題を選ぶ</a><a href="./">教科選択にもどる</a></div></dialog>
+</div></body></html>
