@@ -4,7 +4,7 @@ const byId = id => document.getElementById(id);
 const map = byId("map");
 const tray = byId("tray");
 const progress = byId("progress");
-const again = byId("again");
+let nextActivity;
 const status = byId("status");
 const teacher = byId("teacher");
 const cards = places.map((place, index) => {
@@ -43,7 +43,7 @@ function start() {
     card.firstElementChild.src = places[index].art;
   });
   dots.forEach(dot => dot.classList.remove("filled"));
-  again.hidden = true;
+
   showPhoto();
 }
 
@@ -51,7 +51,7 @@ function showPhoto() {
   const target = deck[step];
   if (target === undefined) {
     tray.replaceChildren();
-    again.hidden = false;
+    scheduleNextActivity();
     status.textContent = "６か所の写真がそろいました";
     return;
   }
@@ -150,21 +150,29 @@ for (const type of ["pointercancel", "lostpointercapture"]) {
   });
 }
 tray.addEventListener("contextmenu", event => event.preventDefault());
-again.addEventListener("click", start);
+
+
+function scheduleNextActivity() {
+  if (step !== deck.length || teacher.open) return;
+  clearTimeout(nextActivity);
+  nextActivity = setTimeout(() => location.assign("safety.html"), 1500);
+}
 
 const entry = byId("teacher-entry");
 let hold;
 entry.addEventListener("pointerdown", event => {
   if (event.button !== 0 || teacher.open) return;
   entry.setPointerCapture(event.pointerId);
+  clearTimeout(nextActivity);
   hold = setTimeout(() => {
     stop();
     teacher.showModal();
   }, 2000);
 });
 for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
-  entry.addEventListener(type, () => clearTimeout(hold));
+  entry.addEventListener(type, () => { clearTimeout(hold); scheduleNextActivity(); });
 }
 entry.addEventListener("contextmenu", event => event.preventDefault());
 byId("resume").addEventListener("click", () => teacher.close());
+teacher.addEventListener("close", scheduleNextActivity);
 start();
