@@ -1,0 +1,19 @@
+.data-workspace{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(87px,31%);gap:clamp(5px,1.3vmin,13px);touch-action:none}
+#chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2%;min-height:0;padding:0 4%;background:#f8fbf2;border-radius:12px}
+.data-column{display:grid;grid-template-rows:minmax(0,1fr) clamp(25px,7vmin,62px);min-width:0;min-height:0;border:2px solid transparent;border-radius:9px;background:#edf4e5}
+.data-stack{display:flex;flex-direction:column-reverse;min-height:0;border-bottom:3px solid #51846b}
+.data-slot{flex:1 1 0;min-height:0;border-top:1px dashed #a2b9a1;display:grid;place-items:center;overflow:hidden}
+.data-slot img,.data-kind img{width:100%;height:100%;min-height:0;object-fit:contain;pointer-events:none}
+.data-slot:has(img){background:#f6f6ee}
+.data-kind{display:grid;place-items:center;min-height:0;padding:2px;background:#dfefdb;border-radius:0 0 7px 7px;overflow:hidden}
+.data-column.over{border-color:#3c9186;background:#d8eee1}
+.data-column.wrong{border-color:#d49355}
+.data-column.winner{border-color:#d78b13;box-shadow:0 0 0 2px #ffdf78}
+.data-column.winner .data-kind,.data-column.winner .data-slot:has(img){background:#fff0ae}
+#data-tray{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:clamp(1px,.5vmin,5px);min-height:0;padding:clamp(3px,.8vmin,8px);border-radius:12px;background:#d8ece5}
+.data-piece{display:grid;place-items:center;min-width:0;min-height:0;padding:0;border:1px solid #94b9a6;border-radius:6px;background:#fffdf5;touch-action:none;cursor:grab}
+.data-piece img{height:100%;width:100%;min-height:0;object-fit:contain}
+.data-piece.held{opacity:.2}
+.data-piece.placed{visibility:hidden}
+.data-ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%);object-fit:contain;background:#fffdf5;border:2px solid #4f9485;border-radius:7px;box-shadow:0 4px 12px #25404865}
+.data-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

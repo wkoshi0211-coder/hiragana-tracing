@@ -1,8 +1,9 @@
 import art from "./math-assets.js";
 
 const task = new URLSearchParams(location.search).get("task");
-const titles = { number: "ひとりに ひとつ", shape: "みほんと おなじに", measure: "つみきを そろえよう", data: "ペアを つくろう" };
-if (Object.hasOwn(titles, task)) start(task);
+const titles = { number: "ひとりに ひとつ", shape: "みほんと おなじに", measure: "つみきを そろえよう" };
+if (task === "data") location.replace("data.html");
+else if (Object.hasOwn(titles, task)) start(task);
 
 function start(task) {
   const $ = (id) => document.getElementById(id);
@@ -27,12 +28,11 @@ function start(task) {
   const colorLabels = ["赤", "青", "緑", "黄", "紫"];
   const sizeLabels = ["小さい", "中くらい", "大きい"];
   const places = { number: 10, shape: 3 };
-  const shelfTitles = { number: "たべものの たな", shape: "かたちの たな", measure: "つみきの たな", data: "ペアの たな" };
+  const shelfTitles = { number: "たべものの たな", shape: "かたちの たな", measure: "つみきの たな" };
   $("shelf-title").textContent = shelfTitles[task];
 
   let slots, deck, round, cardIndex, count, drag, overlay, hold, holdPointer;
   let blocked = false;
-  let matched = new Set();
   let pieces = [];
 
   function node(tag, className, text) {
@@ -117,7 +117,6 @@ function start(task) {
   function question() {
     blocked = false;
     count = 0;
-    matched = new Set();
     const choice = deck[cardIndex];
     if (task === "shape") {
       const dimension = ["shape", "color", "size"][choice];
@@ -137,12 +136,6 @@ function start(task) {
         },
       }));
       round = { examples, options: shuffle([...matches, ...distractors]), award: [examples[0]] };
-    } else if (task === "data") {
-      const common = pick([3, 4]);
-      const difference = pick([-1, 0, 1]);
-      const pair = [...art.pairs[choice]];
-      if (Math.random() < .5) pair.reverse();
-      round = { left: common + Number(difference < 0), right: common + Number(difference > 0), award: pair };
     } else if (task === "measure") {
       const type = measureTypes[choice];
       const sizes = type === "area" ? areaSizes : range(7).map((i) =>
@@ -160,7 +153,7 @@ function start(task) {
 
   function render() {
     pieces = [];
-    const views = { number: numberView, shape: shapeView, measure: measureView, data: dataView };
+    const views = { number: numberView, shape: shapeView, measure: measureView };
     stage.replaceChildren(...views[task]());
   }
 
@@ -251,24 +244,6 @@ function start(task) {
     return [label, board, bank];
   }
 
-  function dataView() {
-    const [left, right] = round.award;
-    const models = node("div", "pair-grid");
-    const zones = node("div", "pair-grid");
-    const bank = node("div", "pair-grid bank");
-    for (const i of range(round.left)) {
-      const sample = node("div", "pair-cell");
-      sample.append(picture(left));
-      sample.dataset.pair = i;
-      models.append(sample);
-      zones.append(target("pair-zone", i, left.name + "と組にする場所"));
-    }
-    for (const i of range(round.right)) {
-      bank.append(source("pair-piece", { asset: right, i }, picture(right), right.name));
-    }
-    return [models, zones, bank, node("div", "pair-result")];
-  }
-
   function hit(x, y) {
     const zone = document.elementFromPoint(x, y)?.closest("[data-drop]");
     return zone && stage.contains(zone) ? zone : null;
@@ -352,21 +327,7 @@ function start(task) {
     zone.replaceChildren(task === "shape" ? shapeOf(item.spec) : picture(item.asset));
     count++;
     token.classList.add("spent");
-    if (task === "data") {
-      matched.add(i);
-      if (count === Math.min(round.left, round.right)) {
-        blocked = true;
-        const same = round.left === round.right;
-        if (!same) {
-          stage.querySelectorAll("[data-pair]").forEach((el) => {
-            if (!matched.has(Number(el.dataset.pair))) el.classList.add("extra");
-          });
-          stage.querySelectorAll(".pair-piece:not(.spent)").forEach((el) => el.classList.add("extra"));
-        }
-        stage.querySelector(".pair-result").textContent = same ? "✓" : "";
-        setTimeout(finishQuestion, 1100);
-      }
-    } else if (count === places[task]) {
+    if (count === places[task]) {
       finishQuestion();
     }
   }
