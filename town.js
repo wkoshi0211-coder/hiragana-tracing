@@ -1,4 +1,5 @@
 import places from "./town-assets.js";
+import {showAnswer} from "./social-feedback.js";
 
 const byId = id => document.getElementById(id);
 const map = byId("map");
@@ -30,6 +31,7 @@ const dots = places.map(() => {
 
 let deck, step, photo, drag, guide;
 let demonstrated = false;
+let answering = false;
 
 function start() {
   deck = places.map((_, i) => i);
@@ -108,7 +110,7 @@ function stop() {
 }
 
 tray.addEventListener("pointerdown", event => {
-  if (drag || event.target !== photo || event.button !== 0) return;
+  if (answering || drag || event.target !== photo || event.button !== 0) return;
   event.preventDefault();
   demonstrated = true;
   guide?.remove();
@@ -125,18 +127,18 @@ tray.addEventListener("pointerdown", event => {
 tray.addEventListener("pointermove", event => {
   if (event.pointerId === drag?.pointer) move(event);
 });
-tray.addEventListener("pointerup", event => {
+tray.addEventListener("pointerup", async event => {
   if (event.pointerId !== drag?.pointer) return;
   const destination = hovered(event.clientX, event.clientY);
   stop();
-  if (!destination) return;
-  const i = Number(destination.dataset.place);
-  if (i !== deck[step]) {
-    destination.classList.add("retry");
-    setTimeout(() => destination.classList.remove("retry"), 320);
-    status.textContent = "もういちど";
-    return;
-  }
+  const i = destination ? Number(destination.dataset.place) : -1;
+
+  const correct = i === deck[step];
+  answering = true;
+  status.textContent = correct ? "せいかい" : "もういちど";
+  await showAnswer(correct);
+  answering = false;
+  if (!correct) return;
   destination.firstElementChild.src = places[i].photo;
   destination.classList.add("matched");
   dots[step].classList.add("filled");
@@ -161,7 +163,7 @@ function scheduleNextActivity() {
 const entry = byId("teacher-entry");
 let hold;
 entry.addEventListener("pointerdown", event => {
-  if (event.button !== 0 || teacher.open) return;
+  if (answering || event.button !== 0 || teacher.open) return;
   entry.setPointerCapture(event.pointerId);
   clearTimeout(nextActivity);
   hold = setTimeout(() => {

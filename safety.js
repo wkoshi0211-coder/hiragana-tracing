@@ -1,4 +1,5 @@
 import art from "./safety-assets.js";
+import {showAnswer} from "./social-feedback.js";
 
 const phases = [
   {
@@ -9,7 +10,7 @@ const phases = [
   },
   {
     description: "左に火事、中央に交通事故、右の公園にけがをした人",
-    zones: [[13.2, 57.5, 13, 14], [41, 64, 14, 15], [83.4, 57.5, 14, 14]],
+    zones: [[8.5, 56, 22, 20], [37, 62, 22, 21], [77, 56, 22, 20]],
     names: ["火事の家", "交通事故の現場", "けがをした人のいる公園"],
     questions: [[3,0],[5,1],[7,2],[0,0],[1,1],[2,2]],
   },
@@ -29,6 +30,7 @@ let step;
 let photo, drag, guide;
 let busy, advanceTimer;
 let tried = false;
+let answering = false;
 
 function showPhase() {
   step = 0;
@@ -40,6 +42,7 @@ function showPhase() {
     const zone = document.createElement("div");
     zone.className = "safety-target";
     zone.dataset.zone = index;
+    if (phaseIndex === 1) zone.classList.add("dispatch");
     zone.setAttribute("aria-label", phase.names[index]);
     Object.assign(zone.style, {left:x+"%", top:y+"%", width:width+"%", height:height+"%"});
     return zone;
@@ -102,8 +105,9 @@ function stop() {
 
 function advance() {
   const phase = phases[phaseIndex];
-  targets.querySelector(".correct")?.replaceChildren();
-  targets.querySelector(".correct")?.classList.remove("correct");
+  const placed = targets.querySelector(".correct");
+  if (phaseIndex === 0) placed?.replaceChildren();
+  placed?.classList.remove("correct");
   step++;
   if (step < phase.questions.length) {
     busy = false;
@@ -118,9 +122,9 @@ function advance() {
 }
 
 function scheduleAdvance() {
-  if (busy && again.hidden && !teacher.open) {
+  if (busy && !answering && again.hidden && !teacher.open) {
     clearTimeout(advanceTimer);
-    advanceTimer = setTimeout(advance, step + 1 === phases[phaseIndex].questions.length ? 1150 : 520);
+    advanceTimer = setTimeout(advance, step + 1 === phases[phaseIndex].questions.length ? 950 : 420);
   }
 }
 
@@ -143,24 +147,26 @@ holder.addEventListener("pointerdown", event => {
 holder.addEventListener("pointermove", event => {
   if (event.pointerId === drag?.id) move(event);
 });
-holder.addEventListener("pointerup", event => {
+holder.addEventListener("pointerup", async event => {
   if (event.pointerId !== drag?.id) return;
   const target = destination(event.clientX, event.clientY);
   stop();
-  if (!target) return;
   const phase = phases[phaseIndex];
   const [, answer] = phase.questions[step];
-  if (Number(target.dataset.zone) !== answer) {
-    target.classList.add("wrong");
-    setTimeout(() => target.classList.remove("wrong"), 300);
-    status.textContent = "もういちど";
+  const correct = target && Number(target.dataset.zone) === answer;
+  busy = true;
+  answering = true;
+  status.textContent = correct ? "せいかい" : "もういちど";
+  await showAnswer(correct);
+  answering = false;
+  if (!correct) {
+    busy = false;
     return;
   }
-  busy = true;
   holder.replaceChildren();
   target.append(photo);
   photo.className = "";
-  target.classList.remove("wrong");
+
   target.classList.add("correct");
   progress.children[step].classList.add("done");
   status.textContent = phase.names[answer] + "に とどきました";
@@ -175,7 +181,7 @@ again.addEventListener("click", () => location.assign("town.html"));
 const entry = byId("teacher-entry");
 let hold;
 entry.addEventListener("pointerdown", event => {
-  if (event.button !== 0 || teacher.open) return;
+  if (answering || event.button !== 0 || teacher.open) return;
   entry.setPointerCapture(event.pointerId);
   clearTimeout(advanceTimer);
   hold = setTimeout(() => {
